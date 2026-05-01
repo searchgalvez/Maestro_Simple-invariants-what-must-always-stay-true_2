@@ -1,0 +1,17 @@
+class FuelTank:
+    def __init__(self, capacity, fuel):
+        self.capacity = capacity
+        self.fuel = max(0, min(fuel, self.capacity))
+
+    def refuel(self, amount):
+        self.fuel = min(self.capacity, self.fuel + amount)
+
+    def consume(self, amount):
+        self.fuel = max(0, self.fuel - amount)
+
+
+# Test
+tank = FuelTank(100, 50)
+tank.consume(80)   # 50 → 0
+tank.refuel(200)   # 0 → 100
+print(tank.fuel)   # should print 100
